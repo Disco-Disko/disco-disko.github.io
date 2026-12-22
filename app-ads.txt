@@ -1,0 +1,6 @@
+# app-ads.txt for Disco Disko (discodisko.com)
+# Tells ad buyers which ad accounts may sell ads in Disco Disko's apps.
+#
+# The line below is the one AdMob shows under Apps > View all apps > app-ads.txt.
+#
+google.com, pub-3312680750972915, DIRECT, f08c47fec0942fa0

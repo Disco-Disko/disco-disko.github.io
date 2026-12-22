@@ -1,0 +1,291 @@
+/* Disco Disko studio site
+   One static stylesheet for every page. Night-sky disco look on top, calm readable
+   content below. No build step, no tracking. Everything animated respects
+   prefers-reduced-motion at the bottom of the file. */
+
+:root{
+  --night:#0b0820; --deep:#15103a; --panel:#1d1746; --panel-2:#261f5a; --line:#3b3275;
+  --text:#f6f2ff; --muted:#bdb4e0; --faint:#8d84b8;
+  --pink:#ff4fb8; --pink-deep:#b8237f; --gold:#ffd23f; --gold-deep:#b98a00;
+  --cyan:#4fe3ff; --orange:#ff7a1a; --lime:#62d26f;
+  --display:'Fredoka','Arial Rounded MT Bold','Trebuchet MS',system-ui,sans-serif;
+  --body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --radius:20px; --radius-s:12px;
+  --pad:clamp(18px,4vw,32px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;overflow-x:clip}
+body{background:var(--night);color:var(--text);font:400 17px/1.65 var(--body);min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1}
+img,svg{max-width:100%}
+a{color:var(--cyan);text-decoration-thickness:1.5px;text-underline-offset:3px}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:12px;top:-60px;background:var(--gold);color:#1a1200;padding:8px 14px;border-radius:10px;font-weight:800;z-index:50}
+.skip:focus{top:12px}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;text-wrap:balance;letter-spacing:.005em;margin:0}
+h1{font-size:clamp(34px,6vw,54px);color:#fff}
+h2{font-size:clamp(26px,4vw,36px);color:var(--gold)}
+h3{font-size:21px;color:#fff}
+p,li{max-width:66ch}
+p{margin:0 0 1em}
+.lead{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:52ch}
+.muted{color:var(--muted)}
+.kicker{display:inline-block;font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:10px}
+b,strong{font-weight:800}
+
+/* ---------- header / nav ---------- */
+.top{position:relative;z-index:3}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;padding-bottom:6px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;text-decoration:none}
+.brand img{display:block;width:clamp(170px,36vw,260px);height:auto;filter:drop-shadow(0 3px 0 #0006)}
+.navs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.top .lang{margin:0;background:#0008;border-color:#ffffff22;backdrop-filter:blur(8px)}
+.top .lang a{padding:8px 11px;font-size:13px;letter-spacing:.06em}
+nav.menu{display:flex;gap:4px;background:#0008;border:1px solid #ffffff22;border-radius:999px;padding:4px;backdrop-filter:blur(8px)}
+nav.menu a{color:var(--text);text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+nav.menu a:hover{background:#ffffff14}
+nav.menu a[aria-current=page]{background:var(--pink);color:#2a0719}
+@media (max-width:520px){
+  .top .wrap{justify-content:center}
+  .navs{width:100%}
+  nav.menu{flex:1;justify-content:center;gap:2px}
+  nav.menu a{padding:8px 9px;font-size:14px}
+}
+/* the front page has five menu items; on the narrowest phones "Home" steps aside there, since you are already on it */
+@media (max-width:374px){nav.menu .here{display:none}}
+
+/* ---------- disco sky hero ---------- */
+.sky{position:relative;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(1200px 500px at 50% -10%,#130c2e 0,#0a0720 45%,transparent 75%),
+    linear-gradient(180deg,#060414 0,#040310 100%)}
+/* two layers of stars that twinkle out of phase */
+.sky::before,.sky::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%,#fff 60%,transparent 100%),
+    radial-gradient(1.4px 1.4px at 28% 62%,#fff 60%,transparent 100%),
+    radial-gradient(1px 1px at 41% 30%,#fff 60%,transparent 100%),
+    radial-gradient(1.6px 1.6px at 56% 12%,#ffd23f 60%,transparent 100%),
+    radial-gradient(1px 1px at 68% 48%,#fff 60%,transparent 100%),
+    radial-gradient(1.3px 1.3px at 82% 24%,#fff 60%,transparent 100%),
+    radial-gradient(1px 1px at 91% 70%,#4fe3ff 60%,transparent 100%),
+    radial-gradient(1.2px 1.2px at 7% 80%,#fff 60%,transparent 100%),
+    radial-gradient(1px 1px at 35% 85%,#fff 60%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 75% 82%,#ff4fb8 60%,transparent 100%);
+  background-size:620px 420px;animation:twinkle 5s ease-in-out infinite}
+.sky::after{background-position:310px 140px;animation-delay:-2.5s;opacity:.7}
+@keyframes twinkle{0%,100%{opacity:.8}50%{opacity:1}}
+/* light spots thrown by the mirror ball */
+.spots{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.spots i{position:absolute;width:38vmin;height:38vmin;min-width:220px;min-height:220px;border-radius:50%;filter:blur(28px);opacity:.2;mix-blend-mode:screen}
+.spots i:nth-child(1){background:radial-gradient(circle,#ff4fb8 0,transparent 60%);left:-8%;top:-10%;animation:drift1 18s ease-in-out infinite alternate}
+.spots i:nth-child(2){background:radial-gradient(circle,#4fe3ff 0,transparent 60%);right:-10%;top:5%;animation:drift2 22s ease-in-out infinite alternate}
+.spots i:nth-child(3){background:radial-gradient(circle,#ffd23f 0,transparent 60%);left:40%;bottom:-20%;animation:drift3 26s ease-in-out infinite alternate;opacity:.14}
+@keyframes drift1{to{transform:translate(45vw,30vh)}}
+@keyframes drift2{to{transform:translate(-40vw,25vh)}}
+@keyframes drift3{to{transform:translate(-30vw,-30vh)}}
+
+.hero{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:24px 40px;align-items:center;padding-top:clamp(28px,6vw,64px);padding-bottom:clamp(90px,14vw,150px)}
+.hero h1{margin:0}
+.hero.game{grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr)}
+@media (max-width:700px){.hero.game{grid-template-columns:1fr}.hero.game .art{max-width:420px}}
+.hero .logo-big{display:block;width:min(100%,560px);height:auto;filter:drop-shadow(0 6px 0 #0007) drop-shadow(0 0 30px #ff4fb84d)}
+.hero .lead{margin:20px 0 26px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+@media (max-width:700px){
+  .hero{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .hero .lead{margin-inline:auto}
+  .actions{justify-content:center}
+  .hero .disco{order:-1}
+}
+
+/* mirror ball built from gradients; it hangs from the top edge */
+.disco{position:relative;width:clamp(210px,34vw,330px);aspect-ratio:320/340;flex:none;margin-top:0}
+/* the chain: one repeating link from the top of the sky down to the mount on the ball */
+.disco::before{content:"";position:absolute;left:50%;bottom:75.9%;width:12px;height:1400px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 14%27%3E%3Cellipse cx=%276%27 cy=%277%27 rx=%273.3%27 ry=%276%27 fill=%27none%27 stroke=%27%23c9ccd6%27 stroke-width=%272.2%27/%3E%3C/svg%3E") center bottom/12px 14px repeat-y;z-index:-1}
+.ball{position:absolute;inset:0}
+.ball img,.ball svg{display:block;width:100%;height:100%;overflow:visible}
+/* the pink glow is a gradient behind the ball, not a drop-shadow filter: a filter would be recomputed every frame the ball's light changes */
+.disco::after{content:"";position:absolute;inset:-12%;z-index:-1;background:radial-gradient(circle closest-side at 50% 55.9%,#ff4fb84d 55%,#ff4fb82a 66%,#ff4fb800 80%)}
+/* the lamp light on the ball: two overlays the script fades in and out (see site.js); without JavaScript they stay dim */
+.ball .light{position:absolute;inset:0;opacity:0;will-change:opacity}
+@media (prefers-reduced-motion:reduce){.ball .light{opacity:.6}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+/* small sparkles that float around the ball */
+.disco .spark{position:absolute;width:8px;height:8px;color:#fff;animation:blink 3.2s ease-in-out infinite}
+.disco .spark:nth-child(4){display:none}
+.disco .spark::before,.disco .spark::after{content:"";position:absolute;inset:0;background:currentColor;border-radius:2px;transform:scaleX(.28)}
+.disco .spark::after{transform:scaleY(.28)}
+.disco .spark:nth-child(2){left:8%;top:38%;color:var(--gold)}
+.disco .spark:nth-child(3){right:6%;top:30%;animation-delay:-.9s;color:var(--cyan)}
+.disco .spark:nth-child(4){right:12%;bottom:12%;animation-delay:-1.7s;color:var(--pink)}
+@keyframes blink{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.7;transform:scale(1)}}
+
+/* stage set: lamps and fog (front page and 404) */
+.stage{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+/* two fog banks around the ball and lamps, each a whole <svg> twice the stage's width made of two copies of one noise tile;
+   it slides one tile along and starts over, which looks the same, so the drift loops (the GPU moves it; nothing is redrawn) */
+.fog{position:absolute;left:0;top:15%;width:200%;max-width:none;height:44%;opacity:.42;will-change:transform}
+.fog.f1{animation:fogdrift 70s linear infinite}
+.fog.f2{left:-100%;opacity:.25;animation:fogdrift2 95s linear infinite}
+@keyframes fogdrift{to{transform:translateX(-50%)}}
+@keyframes fogdrift2{to{transform:translateX(50%)}}
+.lamp{position:absolute;top:68px;left:-4px;width:min(78vw,640px);aspect-ratio:900/420}
+.lamp-r{left:auto;right:-4px;transform:scaleX(-1)}
+.lamp svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+/* the can and beam (one whole svg) swing --amp either side of --aim about the pivot at 60,60 of the 900×420 drawing;
+   site.js sets --aim so the swing is centred on the mirror ball, the fallback aims roughly there */
+.lamp .swivel{transform-origin:6.6667% 14.2857%;animation:sweep var(--dur) ease-in-out infinite alternate;animation-delay:var(--delay);will-change:transform}
+@keyframes sweep{from{transform:rotate(calc(var(--aim,22deg) - var(--amp,20deg)))}to{transform:rotate(calc(var(--aim,22deg) + var(--amp,20deg)))}}
+@media (max-width:700px){.lamp{top:118px;width:92vw}}
+
+/* hills at the bottom of the hero, coloured like the page so the sky "lands" */
+.hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,10vw,120px);display:block;z-index:2}
+
+/* ---------- buttons & badges ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.01em;text-decoration:none;padding:12px 20px;border-radius:14px;border:0;cursor:pointer;
+  background:var(--pink);color:#2a0719;box-shadow:0 4px 0 var(--pink-deep);transition:transform .12s,box-shadow .12s}
+.btn:hover{color:#2a0719;transform:translateY(-2px);box-shadow:0 6px 0 var(--pink-deep)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--pink-deep)}
+.btn.gold{background:var(--gold);color:#2b1d00;box-shadow:0 4px 0 var(--gold-deep)}
+.btn.gold:hover{color:#2b1d00;box-shadow:0 6px 0 var(--gold-deep)}
+.btn.ghost{background:#ffffff10;color:var(--text);box-shadow:0 4px 0 #ffffff22;border:1px solid #ffffff2a}
+.btn.ghost:hover{color:#fff;box-shadow:0 6px 0 #ffffff22}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:var(--cyan);color:#06242b;border-radius:999px;padding:4px 11px;vertical-align:middle}
+.sticker{position:absolute;top:-14px;right:-8px;transform:rotate(7deg);font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;background:var(--gold);color:#2b1d00;padding:6px 12px;border-radius:8px;box-shadow:0 3px 0 var(--gold-deep)}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.store{display:inline-flex;align-items:center;gap:10px;background:#000000a6;border:1px solid #ffffff2a;border-radius:12px;padding:8px 14px 8px 10px;color:var(--text);text-decoration:none;line-height:1.1;min-height:48px}
+.store svg{width:22px;height:22px;flex:none;fill:currentColor}
+.store small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.store span{font-weight:800;font-size:16px}
+.store[aria-disabled=true]{opacity:.85}
+
+/* ---------- content blocks ---------- */
+section.block{padding-block:clamp(36px,6vw,64px)}
+section.block + section.block{border-top:1px solid #ffffff10}
+.card{position:relative;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:var(--pad);box-shadow:0 20px 50px -30px #000}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(18px,3vw,32px);align-items:center}
+.feature .art{display:block;width:100%;height:auto;border-radius:var(--radius-s);box-shadow:0 10px 40px -10px #000c}
+.feature h2{color:#fff;font-size:clamp(26px,3.6vw,34px);margin-bottom:6px}
+.feature .sub{color:var(--gold);font-family:var(--display);font-weight:600;font-size:17px;margin-bottom:12px}
+@media (max-width:700px){.feature{grid-template-columns:1fr}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+@media (max-width:760px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.tile .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;background:#ffffff10}
+.tile .ico svg{width:28px;height:28px}
+.tile h3{margin-bottom:6px}
+.tile p{margin:0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{background:#ffffff10;border:1px solid #ffffff1f;border-radius:999px;padding:6px 13px;font-weight:700;font-size:15px}
+.chips li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--pink));margin-right:8px;vertical-align:1px}
+.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.checks li{position:relative;padding-left:32px}
+.checks li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--lime);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23000'/%3E%3Cpath d='M5.5 10.5l3 3 6-6' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23000'/%3E%3Cpath d='M5.5 10.5l3 3 6-6' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:start}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+.wordplay{font-family:var(--display);font-weight:600;font-size:clamp(21px,2.6vw,27px);line-height:1.3;margin:0 0 12px;max-width:none}
+.wordplay .a{color:var(--pink)}
+.wordplay .b{color:var(--gold)}
+.wordplay .strike{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:3px;color:var(--faint);white-space:nowrap}
+.person{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:start}
+.person .avatar{width:120px;height:120px;border-radius:50%;box-shadow:0 0 0 4px #ffffff14,0 14px 30px -10px #000}
+@media (max-width:600px){.person{grid-template-columns:1fr;justify-items:center;text-align:center}.person p{max-width:none}}
+.clip{position:relative}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#06051a;object-fit:cover}
+.clip-tag{position:absolute;left:12px;bottom:12px;font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:#000000b0;color:#fff;padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.contact a.mail{font-family:var(--display);font-weight:600;font-size:clamp(18px,2.6vw,24px);color:var(--gold);word-break:break-all}
+
+/* ---------- screenshot gallery ---------- */
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:min(82%,520px);gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:4px var(--pad) 18px;margin:18px calc(-1*var(--pad)) 0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.gallery figure{margin:0;scroll-snap-align:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gallery figcaption{padding:10px 14px;font-weight:700;font-size:15px;color:var(--muted)}
+@media (min-width:900px){.gallery{grid-auto-columns:min(60%,520px)}}
+.hint{font-size:14px;color:var(--faint);margin-top:4px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.signup{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;max-width:520px}
+.signup input[type=email]{flex:1 1 200px;min-width:0;font:inherit;font-size:17px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--night);color:var(--text);box-shadow:inset 0 2px 0 #0006}
+.signup input[type=email]::placeholder{color:var(--faint)}
+.signup input[type=email]:focus{border-color:var(--pink)}
+.signup .btn{flex:none}
+@media (max-width:700px){.hero .signup{justify-content:center}}
+
+/* ---------- legal / support pages ---------- */
+.crumb{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding-top:26px;padding-bottom:clamp(70px,11vw,110px)}
+.crumb img{width:56px;height:56px;border-radius:14px;flex:none;box-shadow:0 6px 20px -6px #000}
+.sheet{max-width:760px;margin:0 auto}
+.sheet h1{font-size:clamp(30px,5vw,44px);margin-bottom:6px}
+.sheet h2{font-size:22px;color:var(--gold);margin:34px 0 8px}
+.sheet h3{font-size:18px;margin:26px 0 6px;color:#fff}
+.sheet ul{padding-left:22px}
+.sheet li{margin-bottom:6px}
+.sheet .meta{color:var(--faint);font-size:15px;margin-bottom:22px}
+.sheet .intro{font-size:18px;color:var(--muted)}
+.lang{display:inline-flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 26px}
+.lang a,.lang button{appearance:none;background:none;border:0;font:800 15px/1 var(--body);color:var(--text);padding:9px 16px;border-radius:999px;cursor:pointer;text-decoration:none}
+.lang [aria-pressed=true],.lang a[aria-current=true]{background:var(--gold);color:#2b1d00}
+.js [data-lang-section][hidden]{display:none}
+.no-js .langdiv{margin:40px 0;border:0;border-top:2px dashed var(--line)}
+.js .langdiv{display:none}
+.faq{display:grid;gap:10px;margin-top:8px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:800;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--display);font-size:22px;color:var(--pink);flex:none;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 14px}
+
+/* ---------- studio support / privacy: one card per game ---------- */
+.game-links{display:grid;gap:10px;margin:12px 0 4px}
+.game-link{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);padding:12px 14px;color:var(--text);text-decoration:none}
+a.game-link:hover{border-color:var(--pink);color:#fff}
+.game-link img,.game-link .q{width:56px;height:56px;border-radius:14px;flex:none}
+.game-link .q{display:grid;place-items:center;background:#ffffff10;font-family:var(--display);font-weight:600;font-size:26px;color:var(--faint)}
+.game-link b{display:block;font-size:17px}
+.game-link small{color:var(--muted);font-size:14px}
+.game-link.soon{border-style:dashed;color:var(--muted)}
+.backlink{display:inline-block;margin:0 0 18px;font-weight:700}
+
+/* ---------- press kit ---------- */
+.facts{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.facts li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff10}
+.facts b{color:var(--muted);font-weight:700}
+.assets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.asset{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px;color:var(--text);text-decoration:none;font-size:14px;font-weight:700}
+.asset:hover{border-color:var(--pink);color:#fff}
+.asset img,.asset video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#0b0820;border-radius:8px;margin-bottom:8px}
+.asset img[alt*="logo" i]{object-fit:contain;padding:14px;box-sizing:border-box}
+
+/* ---------- skywatch teaser ---------- */
+.sky-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
+@media (max-width:600px){.sky-row{grid-template-columns:repeat(3,1fr)}}
+.sky-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-s);padding:10px 8px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.sky-card svg{display:block;width:100%;height:auto;margin-bottom:6px}
+.sky-card.locked{border-style:dashed;color:var(--faint)}
+.sky-card.locked svg{opacity:.55}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid #ffffff12;background:#07051a;color:var(--muted);font-size:15px;margin-top:40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:max(34px,env(safe-area-inset-bottom,0px))}
+footer nav{display:flex;flex-wrap:wrap;gap:16px}
+footer a{color:var(--muted)}
+footer a:hover{color:#fff}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .spots i{opacity:.14}
+}
