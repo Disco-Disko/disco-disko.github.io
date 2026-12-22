@@ -3,6 +3,7 @@
 
 @font-face{font-family:'Fredoka';font-weight:600;font-display:swap;src:url(fonts/fredoka-latin.woff2) format('woff2')}
 @font-face{font-family:'Nunito';font-weight:200 1000;font-display:swap;src:url(fonts/nunito-latin.woff2) format('woff2')}
+@font-face{font-family:'Archivo Expanded';font-weight:900;font-style:italic;font-display:swap;src:url(fonts/archivo-expanded-latin.woff2) format('woff2')}
 @font-face{font-family:'Pixelify Sans';font-weight:400 700;font-display:swap;src:url(fonts/pixelify-sans-latin.woff2) format('woff2')}
 /* Arial, stretched to the same width as our fonts, so the text doesn't jump when they arrive */
 @font-face{font-family:'Fredoka wait';src:local('Arial Bold'),local('Arial');size-adjust:94.4%}
@@ -15,7 +16,7 @@
   --pad:clamp(18px,4vw,40px); --r:18px; color-scheme:dark;
 }
 .t-studio{--bg:#0b0820;--panel:#1d1746;--line:#6a5db0;--accent:#ff4fb8;--deep:#b8237f;--ink:#2a0719;--head:#ffd23f;--muted:#c3bae6;--rim:url(#rim)}
-.t-gravel{--bg:#1a1030;--panel:#2b1b4a;--line:#8a62b5;--accent:#ff8a2b;--deep:#b9500a;--ink:#2a1000;--head:#ffd23f;--muted:#d8c8ee;--rim:#ff8a2b}
+.t-gravel{--bg:#17212d;--panel:#223040;--line:#6f8396;--accent:#ffc93c;--deep:#c4851a;--ink:#17212d;--head:#f7f1e1;--muted:#c3ced6;--rim:#a8c43c;--gold:#ffc93c;--r:12px;--display:'Archivo Expanded','Arial Black','Fredoka wait',sans-serif}
 .t-hive{--bg:#11201a;--panel:#1b3428;--line:#5a9072;--accent:#ffc233;--deep:#a06a08;--ink:#2b1d00;--head:#ffd24a;--muted:#c4d8ca;--rim:#ffc233}
 .t-lofi{--bg:#0b0d1c;--panel:#171a33;--line:#6167a3;--accent:#f2c46d;--deep:#9a6e1f;--ink:#251803;--head:#f2c46d;--muted:#b7b6d2;--rim:#f2c46d}
 
@@ -56,8 +57,6 @@ b,strong{font-weight:800}
 
 /* ---------- header ---------- */
 .sky{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#0a0720,#040310)}
-.t-gravel .sky{background:linear-gradient(0deg,#ff9a3c 0,#d9542a 46px,#6a2f6c 130px,#33206a 360px,#0d1238 100%)}
-.t-gravel .sky .hint{color:#eee2fb}.t-gravel .sky .hint a{color:#ffe08a}
 .t-hive .sky{background:radial-gradient(90% 80% at 72% 30%,#2f6a47 0,#1d3d2b 50%,#11201a 100%)}
 .t-lofi .sky{background:linear-gradient(180deg,#0b0d1c80 0,#0b0d1cb0 60%,#0b0d1c 100%),url(music/city.webp) center 30%/cover}
 /* stars, kept clear of the text so none of them looks like a full stop */
@@ -120,7 +119,6 @@ b,strong{font-weight:800}
   .hero .actions{justify-content:center}
   .lamp{top:74px;width:92vw}
   .sky::before{-webkit-mask-image:linear-gradient(#000 0 34%,transparent 46%);mask-image:linear-gradient(#000 0 34%,transparent 46%)}
-  .t-gravel .sky::before{-webkit-mask-image:linear-gradient(#000 0 90px,transparent 130px);mask-image:linear-gradient(#000 0 90px,transparent 130px)}
 }
 
 /* ---------- buttons, badges, the mail field ---------- */
@@ -161,7 +159,7 @@ a.store:hover{border-color:#fff}
 .band{position:relative;background:var(--bg);padding-block:clamp(56px,8vw,110px)}
 .band>.hills{top:auto;bottom:calc(100% - 1px);height:clamp(34px,5vw,70px)}
 #games>.band:first-child>.hills{display:none}
-.band.t-gravel{background:linear-gradient(180deg,#141040 0,#3b2466 62%,#7a3358 100%);padding-top:clamp(10px,2vw,30px)}
+.band.t-gravel{padding-top:clamp(20px,3vw,44px);padding-bottom:clamp(170px,21vw,300px)}
 .band.t-hive{background:radial-gradient(70% 90% at 76% 46%,#2f6a47 0,#1d3d2b 55%,#11201a 100%)}
 .band.t-hive>.hills .ground{fill:#132a1f}
 .band.t-gravel>.wide,.band.t-hive>.wide{display:grid;gap:clamp(24px,5vw,72px);align-items:center;grid-template-columns:1.45fr 1fr}
@@ -262,6 +260,65 @@ a.store:hover{border-color:#fff}
   .sky-row{grid-template-columns:repeat(3,1fr)}
   .watch{grid-template-columns:1fr}.watch .trailer{max-width:260px;margin-inline:auto}.watch>div{order:-1}
 }
+
+/* ---------- Gravel Gas: a printed race poster, like the game (see DESIGN.md). Daylight sky, dot screens instead of
+   gradients, number plates for buttons, one strong colour per section. sky-screen, sky-land and sky-sun are printed by the
+   game itself: npm run site-media poster ---------- */
+.t-gravel .sky,.band.t-gravel{--text:#17212d;--muted:#22313d;--head:#17212d;color:var(--text);
+  background:url(gravelgas/sky-land.webp) center bottom -2px/clamp(860px,100vw,1440px) auto repeat-x,url(gravelgas/sky-sun.webp) var(--sun-x,calc(50% + min(400px,29vw))) var(--sun-y,-130px)/var(--sun,900px) auto no-repeat,url(gravelgas/sky-screen.webp) 0 0/auto 100% repeat-x,#79c7c0}
+.t-gravel .sky::before{content:none}
+.band.t-gravel{--sun-x:calc(50% - 420px);--sun-y:20px}
+.t-gravel .menu{background:#17212d;border-color:#17212d}.t-gravel .menu a{color:#f7f1e1}.t-gravel .menu a[aria-current]{color:#17212d}
+.t-gravel .brand img{filter:drop-shadow(0 0 1px #17212d) drop-shadow(0 2px 0 #17212d)}
+.t-gravel h1,.t-gravel h2,.t-gravel h3,.t-gravel b.n,.t-gravel .btn,.t-gravel .chip,.t-gravel .cards b,.t-gravel .faq summary::after,.t-gravel .steps li::before{font-family:var(--display);font-weight:900;font-style:italic}
+.t-gravel h1{font-size:clamp(32px,5vw,54px);color:var(--head)}
+.t-gravel h2{font-size:clamp(25px,3.7vw,41px);text-transform:uppercase;letter-spacing:-.01em;line-height:1.02}
+.t-gravel h3,.t-gravel .loops h3{font-size:22px;color:#f7f1e1}
+.t-gravel .two h2{font-size:clamp(23px,2.7vw,30px)}
+.t-gravel .mark{display:block;width:min(100%,480px);height:auto;filter:drop-shadow(0 6px 0 #17212d38)}
+.t-gravel h1 small,.band.t-gravel h2 small{display:table;font-size:clamp(15px,1.7vw,19px);line-height:1;text-transform:uppercase;letter-spacing:.02em;margin:16px 0 0;padding:9px 15px 11px;border-radius:6px 6px 12px 12px;background:#17212d;color:#ffc93c}
+.t-gravel .chip{display:table;font-size:14px;line-height:1.2;color:#17212d;background:#f7f1e1;border-radius:6px 6px 11px 11px;padding:7px 13px 9px;box-shadow:0 0 0 3px #17212d;margin:0 0 18px 3px}
+.t-gravel .sky .lead,.band.t-gravel p{color:#17212d;font-weight:650}
+.t-gravel .sky .hint{color:#17212d;font-weight:650}.t-gravel .sky .hint a,.t-gravel .sky.plain a:not(.brand,.menu a){color:#17212d}
+.t-gravel .btn:not(.ghost){background:#e8452f;color:#fff;box-shadow:inset 0 -5px 0 #a62a1f,0 0 0 3px #17212d;border-radius:9px 9px 18px 18px;font-size:19px;padding:11px 20px 16px}
+.t-gravel .btn:not(.ghost):hover{color:#fff;box-shadow:inset 0 -5px 0 #a62a1f,0 0 0 3px #17212d,0 4px 0 3px #17212d}
+.t-gravel .btn.ghost{background:#17212d;color:#f7f1e1;box-shadow:inset 0 -5px 0 #0004;border-radius:9px 9px 18px 18px;font-size:19px;padding:11px 20px 16px}
+.t-gravel .btn.ghost:hover{color:#ffc93c;box-shadow:inset 0 -5px 0 #0004,0 4px 0 #0005}
+.t-gravel .sky :focus-visible,.band.t-gravel :focus-visible{outline-color:#17212d}.t-gravel .menu :focus-visible{outline-color:#ffc93c}
+.t-gravel .signup input[type=email]:focus{border-color:#a62a1f}
+.t-gravel .btn:active{box-shadow:inset 0 -1px 0 #0005,0 0 0 3px #17212d}
+.t-gravel .store{background:#17212d;border-color:#17212d;color:#f7f1e1;border-radius:9px 9px 16px 16px}.t-gravel .store small{color:#c3ced6}
+.t-gravel .signup input[type=email]{background:#f7f1e1;color:#17212d;border:3px solid #17212d;border-radius:9px 9px 18px 18px;font-weight:700}
+.t-gravel .signup input[type=email]::placeholder{color:#5c6772;opacity:1}
+.t-gravel .front .clip video,.band.t-gravel .clip video{border:6px solid #17212d;border-radius:14px 14px 34px 34px;background:#17212d}
+.t-gravel .loops video,.t-gravel .cards img,.t-gravel .rail img{border-radius:8px 8px 20px 20px}
+.t-gravel .cards img,.t-gravel .rail img{border:4px solid #17212d}
+.t-gravel .front{padding-bottom:clamp(205px,24vw,340px)}
+/* sections: a colour each, and the one above fades into it through two rows of dots */
+.t-gravel .part{position:relative;--field:#17212d;background:var(--field);padding-top:clamp(52px,6.5vw,92px)}
+.t-gravel .part+.part::before{content:"";position:absolute;left:0;right:0;top:-1px;height:33px;background:linear-gradient(var(--above),var(--above)) 0 0/100% 5px no-repeat,radial-gradient(circle at 50% 4px,var(--above) 8.4px,transparent 8.8px) 0 0/16px 16px repeat-x,radial-gradient(circle at 50% 50%,var(--above) 5.2px,transparent 5.6px) 8px 5px/16px 16px repeat-x,radial-gradient(circle at 50% 50%,var(--above) 3px,transparent 3.4px) 0 15px/16px 16px repeat-x}
+.t-gravel .part:nth-of-type(2){--field:#1d5a5c;--above:#17212d;--muted:#cfe3dd}
+.t-gravel .part:nth-of-type(3){--field:#2e2d72;--above:#1d5a5c;--muted:#d0d0f0}
+.t-gravel .part:nth-of-type(4){--field:#8f3a26;--above:#2e2d72;--muted:#f6dccb}
+.t-gravel .part:nth-of-type(5){--field:#17212d;--above:#8f3a26}
+.t-gravel .part.last{padding-top:0}.t-gravel .part.last::before{content:none}
+.t-gravel .part .btn.ghost,.t-gravel .sheet .btn.ghost{background:#31445a}
+.t-gravel .cards b{font-size:17px;line-height:1.15;margin-top:4px}
+.t-gravel .sky-row li{background:#79c7c0 radial-gradient(circle at 50% 50%,#b4dfc6 3.1px,transparent 3.5px) 0 0/10px 10px;color:#17212d;border-radius:8px 8px 18px 18px;padding:12px 8px 14px;font-weight:800}
+.t-gravel .sky-row img{display:block;width:100%;height:auto;margin-bottom:6px}
+.t-gravel .sky-row .locked{background:#1f1e55;color:#d0d0f0;box-shadow:none}
+.t-gravel .ticks li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 3h22l-3 18H4z' fill='%23ffc93c'/%3E%3Cpath d='M7 11.6l3.6 3.6 6.700-7' fill='none' stroke='%2317212d' stroke-width='3.2'/%3E%3C/svg%3E")}
+.t-gravel .step{border-radius:9px 9px 17px 17px}
+.t-gravel .steps li::before{border-radius:7px 7px 14px 14px;font-size:19px}
+.t-gravel .faq details{border-radius:8px 8px 16px 16px}
+.t-gravel.t-gravel footer{background:#0f1720}
+@media (max-width:800px){
+  .t-gravel .front .clip video,.band.t-gravel .clip video{border:0;border-block:5px solid #17212d;border-radius:0}
+  .t-gravel .front .chip{align-self:flex-start}.t-gravel .front h1{margin-top:2px}.t-gravel .mark{width:min(100%,370px)}
+  .t-gravel .sky,.band.t-gravel{--sun:560px;--sun-x:calc(50% + 118px);--sun-y:152px}.band.t-gravel{--sun-y:20px}
+  .band.t-gravel .say .actions{margin-top:20px}
+}
+@media (max-width:374px),(min-width:801px) and (max-width:960px){.t-gravel .chip{font-size:11.5px}.t-gravel h1 small,.band.t-gravel h2 small{font-size:13.5px}}
 
 /* ---------- music ---------- */
 .lofi-head{position:relative;z-index:1;padding-block:clamp(40px,7vw,90px) clamp(110px,13vw,180px)}
