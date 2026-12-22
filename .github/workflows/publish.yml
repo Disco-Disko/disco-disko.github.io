@@ -1,6 +1,6 @@
 # Publishes the site to GitHub Pages: on every push, and twice a day so the music section shows the
 # newest mix from the Disco Disko Lo-Fi channel without anyone editing anything (scripts/latest-mix.js
-# rewrites index.html in the checkout before it is uploaded; nothing is committed back).
+# rewrites four pages in the checkout before it is uploaded; nothing is committed back).
 # GitHub Pages is set to build from this workflow ("GitHub Actions" as the source), not from the branch.
 name: Publish the site
 
@@ -26,21 +26,28 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: https://discodisko.com/
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
-      - name: Newest mix from the Lo-Fi channel into index.html
+          node-version: 24
+      - name: Newest mix from the Lo-Fi channel into the pages
         run: node .github/scripts/latest-mix.js
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}   # optional: a YouTube Data API key, for the video's length
-      - name: Check the pages (links, alt texts, both languages, sitemap)
+      - name: Check the pages (links, places, alt texts, both languages, sitemap)
         run: node .github/scripts/check.js
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
+      # GitHub now and then can't find the upload a second after it was made (8 of 60 runs in December 2026), so try twice
+      - id: first
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.first.outcome == 'failure'
+        run: sleep 45
       - id: deploy
-        uses: actions/deploy-pages@v4
+        if: steps.first.outcome == 'failure'
+        uses: actions/deploy-pages@v5
